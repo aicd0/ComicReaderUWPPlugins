@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using ComicReaderUWP.SDK.Models;
 using ComicReaderUWP.SDK.Plugins;
 using ComicReaderUWP.SDK.Plugins.Comic;
+using ComicReaderUWP.SDK.Plugins.Common;
 using ComicReaderUWP.SDK.Plugins.UI;
 using ComicReaderUWP.SDK.Plugins.UI.Menu;
 
@@ -30,7 +31,7 @@ public class DuplicationDetectionPlugin : IPlugin
 
     IconSource? IPlugin.Icon => null;
 
-    string IPlugin.Version => "1.2.0";
+    string IPlugin.Version => "1.2.1";
 
     void IPlugin.Initialize(IPluginContext context)
     {
@@ -60,8 +61,6 @@ public class DuplicationDetectionPlugin : IPlugin
 
         for (int i = 0; i < imageCount; i++)
         {
-            string imageKey = $"{comic.Id}#{i}";
-            string signature = connection.GetImageSignature(i);
             string imageName = connection.GetImageName(i);
             if (string.IsNullOrEmpty(imageName))
             {
@@ -70,7 +69,19 @@ public class DuplicationDetectionPlugin : IPlugin
 
             ImageModel imageModel = new() { Name = imageName };
 
+            IImageSource? imageSource = connection.GetImage(i);
+            using IImageConnection? imageConnection = imageSource is null ? null : await imageSource.Open();
+            if (imageConnection is null)
+            {
+                errorImages.Add(imageModel);
+                continue;
+            }
+
+            string imageKey = $"{comic.Id}#{i}";
+            string? signature = imageConnection.Fingerprint;
+
             if (comic.Id >= 0 &&
+                signature is not null &&
                 database.TryGetImageInfo(imageKey, out ImageInfoDatabase.ImageInfo? info) &&
                 info.Signature == signature &&
                 ulong.TryParse(info.PHash, System.Globalization.NumberStyles.HexNumber, null, out ulong pHash))
@@ -80,7 +91,7 @@ public class DuplicationDetectionPlugin : IPlugin
                 continue;
             }
 
-            using Stream? imageStream = await connection.OpenImageStream(i);
+            using Stream? imageStream = await imageConnection.OpenImageStream();
             if (imageStream is null)
             {
                 errorImages.Add(imageModel);
@@ -101,7 +112,7 @@ public class DuplicationDetectionPlugin : IPlugin
             imageModel.PHash = pHash;
             detectingImages.Add(imageModel);
 
-            if (comic.Id >= 0)
+            if (comic.Id >= 0 && signature is not null)
             {
                 info = new()
                 {
