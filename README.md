@@ -6,7 +6,7 @@ This project contains plugins that can work with [Comic Reader UWP](https://gith
 
 | Name | Description |
 | ---- | ----------- |
-| DuplicationDetection | Detects similar images in a comic using PHash. Display results in a dialog. |
+| DuplicationDetection | Detects similar images across the selected comics using PHash. Display results in a dialog. |
 | EHLinker | Automatically import comic tags from E-Hentai. Display gallery comments in the sidebar. |
 
 ## Development

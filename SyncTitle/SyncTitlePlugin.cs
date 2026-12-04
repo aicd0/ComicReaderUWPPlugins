@@ -26,7 +26,7 @@ public class SyncTitlePlugin : IPlugin
 
     IconSource? IPlugin.Icon => null;
 
-    string IPlugin.Version => "1.2.1";
+    string IPlugin.Version => "1.2.2";
 
     void IPlugin.Initialize(IPluginContext context)
     {
