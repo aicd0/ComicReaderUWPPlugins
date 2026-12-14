@@ -1,3 +1,10 @@
 {
-  "SharedAssemblies": []
+  "SharedAssemblies": [],
+  "Plugins": [
+    {
+      "Name": "DuplicationDetection",
+      "Version": "1.2.2",
+      "Publisher": "aicd0"
+    }
+  ]
 }

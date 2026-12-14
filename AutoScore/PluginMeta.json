@@ -1,3 +1,10 @@
 {
-  "SharedAssemblies": ["AutoScore.UI"]
+  "SharedAssemblies": ["AutoScore.UI"],
+  "Plugins": [
+    {
+      "Name": "AutoScore",
+      "Version": "1.2.2",
+      "Publisher": "aicd0"
+    }
+  ]
 }

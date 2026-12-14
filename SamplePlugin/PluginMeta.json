@@ -1,3 +1,11 @@
 {
-  "SharedAssemblies": []
+  "SharedAssemblies": [],
+  "Plugins": [
+    {
+      "Name": "SamplePlugin",
+      "Version": "1.2.2",
+      "Publisher": "aicd0",
+      "Description": "This is a sample plugin."
+    }
+  ]
 }

@@ -1,3 +1,11 @@
 {
-  "SharedAssemblies": ["EHLinker.UI"]
+  "SharedAssemblies": ["EHLinker.UI"],
+  "Plugins": [
+    {
+      "Name": "EHLinker",
+      "Version": "1.2.2",
+      "Publisher": "aicd0",
+      "Description": "Fetch comic information from E-Hentai."
+    }
+  ]
 }

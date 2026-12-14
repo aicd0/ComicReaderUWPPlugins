@@ -19,13 +19,7 @@ public partial class EHLinkerPlugin : IPlugin
 
     string IPlugin.Name => "EHLinker";
 
-    string IPlugin.Publisher => "aicd0";
-
-    string IPlugin.Description => "Retrieve comic information from E-Hentai.";
-
     IconSource? IPlugin.Icon => CreatePluginIcon();
-
-    string IPlugin.Version => "1.2.2";
 
     void IPlugin.Initialize(IPluginContext context)
     {
